@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regional Report 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <nav class="bg-indigo-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="font-bold text-xl tracking-wider uppercase">Regional Report <span class="text-orange-400">2026</span></h1>
+            <div class="space-x-4 text-sm font-medium">
+                <a href="#" class="hover:text-orange-400">Ringkasan</a>
+                <a href="#" class="hover:text-orange-400">Analisis Wilayah</a>
+                <button class="bg-orange-500 px-4 py-2 rounded-full hover:bg-orange-600 transition">Download Data</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <div class="mb-8 border-l-4 border-indigo-600 pl-4">
+            <h2 class="text-2xl font-bold">Dashboard Laporan Regional</h2>
+            <p class="text-slate-500">Periode Berjalan: Januari 2026</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <p class="text-sm text-slate-500 font-semibold uppercase">Pencapaian</p>
+                <h3 class="text-3xl font-bold text-indigo-700">89.4%</h3>
+                <p class="text-xs text-green-500 mt-2">↑ 2.4% dari tahun 2025</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <p class="text-sm text-slate-500 font-semibold uppercase">Total Anggaran</p>
+                <h3 class="text-3xl font-bold text-indigo-700">Rp 4.2B</h3>
+                <p class="text-xs text-slate-400 mt-2">Terpakai: Rp 1.1B</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <p class="text-sm text-slate-500 font-semibold uppercase">Proyek Aktif</p>
+                <h3 class="text-3xl font-bold text-indigo-700">12</h3>
+                <p class="text-xs text-orange-500 mt-2">3 Dalam evaluasi</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                <p class="text-sm text-slate-500 font-semibold uppercase">Regional Index</p>
+                <h3 class="text-3xl font-bold text-indigo-700">4.8/5.0</h3>
+                <p class="text-xs text-green-500 mt-2">Sangat Baik</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <h4 class="font-bold mb-4">Tren Performa Bulanan (2026)</h4>
+                <canvas id="performanceChart" height="200"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <h4 class="font-bold mb-4">Distribusi Anggaran per Wilayah</h4>
+                <canvas id="regionChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart 1: Line Chart
+        const ctx1 = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                datasets: [{
+                    label: 'Performa 2026',
+                    data: [65, 78, 82, 75, 89, 94],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            }
+        });
+
+        // Chart 2: Bar Chart
+        const ctx2 = document.getElementById('regionChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Wilayah A', 'Wilayah B', 'Wilayah C', 'Wilayah D'],
+                datasets: [{
+                    label: 'Alokasi (Juta)',
+                    data: [450, 320, 600, 210],
+                    backgroundColor: ['#4f46e5', '#f59e0b', '#10b981', '#ef4444']
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
